@@ -40,7 +40,6 @@
 | [../CONTRIBUTING.md](../CONTRIBUTING.md) | Contribution guidelines |
 | [../CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md) | Community standards |
 | [../SECURITY.md](../SECURITY.md) | Security policy and vulnerability reporting |
-| [../AUDIT_REPORT.md](../AUDIT_REPORT.md) | Code quality audit with findings and fixes |
 
 ## Pipeline Reference
 

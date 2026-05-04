@@ -19,11 +19,19 @@ if [ -z "$YOUTUBE_CLIENT_ID" ] || [ -z "$YOUTUBE_CLIENT_SECRET" ]; then
   exit 1
 fi
 
-# ── Virtualenv ─────────────────────────────────────────────────────────────────
-if [ -d "venv" ]; then
-  source venv/bin/activate
+# ── Virtualenv (auto-create if missing) ──────────────────────────────────────
+if [ ! -d ".venv" ] && [ ! -d "venv" ]; then
+  echo "  Creating virtual environment..."
+  python3 -m venv .venv
+  source .venv/bin/activate
+  echo "  Installing dependencies..."
+  pip install --upgrade pip -q
+  pip install -r requirements.txt -q
+  echo "  Setup complete."
 elif [ -d ".venv" ]; then
   source .venv/bin/activate
+elif [ -d "venv" ]; then
+  source venv/bin/activate
 fi
 
 # ── Run ────────────────────────────────────────────────────────────────────────

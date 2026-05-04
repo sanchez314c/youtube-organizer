@@ -13,19 +13,19 @@ Usage:
     python yt_organizer.py status        # Show current state
 """
 
-import os
-import sys
 import json
+import os
 import re
 import stat
+import sys
 import time
+from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
-from collections import defaultdict, Counter
 
+from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from google_auth_oauthlib.flow import InstalledAppFlow
-from google.auth.transport.requests import Request
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 
@@ -609,8 +609,6 @@ def print_analysis(analysis):
         print(f"  SIMILAR PLAYLISTS ({len(similar)} groups found)")
         print(f"{'─' * 70}")
         for group in similar:
-            [p["title"] for p in group["playlists"]]
-            [str(p["video_count"]) for p in group["playlists"]]
             print("\n  Possible merge candidates:")
             for p in group["playlists"]:
                 print(f"     • \"{p['title']}\" ({p['video_count']} videos, {p['privacy']})")
@@ -664,9 +662,8 @@ def print_analysis(analysis):
 
 # ─── Proposal Engine ─────────────────────────────────────────────────────────
 
-def generate_proposal(analysis, export_data):
+def generate_proposal(analysis):
     """Generate a reorganization proposal based on analysis."""
-    export_data["playlists"]
     proposal = {
         "generated_at": datetime.now().isoformat(),
         "actions": [],
@@ -902,7 +899,6 @@ def execute_proposal(youtube):
     # Check if any are pre-approved
     unapproved = [a for a in actions if a.get("approved") is None]
     approved = [a for a in actions if a.get("approved") is True]
-    [a for a in actions if a.get("approved") is False]
 
     if unapproved:
         log(f"{len(unapproved)} actions need approval. Starting interactive review...", "STEP")
@@ -1212,7 +1208,7 @@ def main():
             log("No analysis found, generating...", "STEP")
             analysis = analyze_export(data)
 
-        proposal = generate_proposal(analysis, data)
+        proposal = generate_proposal(analysis)
         print_proposal(proposal)
 
     elif command == "execute":

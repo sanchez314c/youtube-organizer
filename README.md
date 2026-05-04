@@ -33,7 +33,7 @@ This tool finds all of that and cleans it up.
 
 ### Prerequisites
 
-- Python 3.8+
+- Python 3.10+
 - A Google Cloud project with the YouTube Data API v3 enabled
 - OAuth 2.0 credentials (Desktop app type)
 

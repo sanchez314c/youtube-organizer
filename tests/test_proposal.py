@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from yt_organizer import generate_proposal, analyze_export
+from yt_organizer import analyze_export, generate_proposal
 
 
 class TestGenerateProposal:
@@ -21,7 +21,7 @@ class TestGenerateProposal:
         plans_dir = tmp_path / "plans"
         plans_dir.mkdir(exist_ok=True)
         with patch("yt_organizer.PLANS_DIR", plans_dir):
-            proposal = generate_proposal(analysis, sample_export)
+            proposal = generate_proposal(analysis)
 
         remove_dupes = [a for a in proposal["actions"] if a["type"] == "remove_duplicate"]
         assert len(remove_dupes) >= 1
@@ -35,7 +35,7 @@ class TestGenerateProposal:
         plans_dir = tmp_path / "plans"
         plans_dir.mkdir(exist_ok=True)
         with patch("yt_organizer.PLANS_DIR", plans_dir):
-            proposal = generate_proposal(analysis, sample_export)
+            proposal = generate_proposal(analysis)
 
         dead_actions = [a for a in proposal["actions"] if a["type"] == "remove_dead_videos"]
         assert len(dead_actions) == 1
@@ -47,7 +47,7 @@ class TestGenerateProposal:
         plans_dir = tmp_path / "plans"
         plans_dir.mkdir(exist_ok=True)
         with patch("yt_organizer.PLANS_DIR", plans_dir):
-            proposal = generate_proposal(analysis, sample_export)
+            proposal = generate_proposal(analysis)
 
         rename_actions = [a for a in proposal["actions"] if a["type"] == "rename_playlist"]
         # "cooking tutorials" -> "Cooking Tutorials" (all lowercase fix)
@@ -62,7 +62,7 @@ class TestGenerateProposal:
         plans_dir = tmp_path / "plans"
         plans_dir.mkdir(exist_ok=True)
         with patch("yt_organizer.PLANS_DIR", plans_dir):
-            proposal = generate_proposal(analysis, sample_export)
+            proposal = generate_proposal(analysis)
 
         merge_actions = [a for a in proposal["actions"] if a["type"] == "merge_playlists"]
         # "Cooking Tutorials" and "cooking tutorials" are similar
@@ -78,7 +78,7 @@ class TestGenerateProposal:
         plans_dir = tmp_path / "plans"
         plans_dir.mkdir(exist_ok=True)
         with patch("yt_organizer.PLANS_DIR", plans_dir):
-            proposal = generate_proposal(analysis, sample_export)
+            proposal = generate_proposal(analysis)
 
         delete_actions = [a for a in proposal["actions"] if a["type"] == "delete_empty_playlist"]
         assert len(delete_actions) >= 1
@@ -90,7 +90,7 @@ class TestGenerateProposal:
         plans_dir = tmp_path / "plans"
         plans_dir.mkdir(exist_ok=True)
         with patch("yt_organizer.PLANS_DIR", plans_dir):
-            proposal = generate_proposal(analysis, sample_export)
+            proposal = generate_proposal(analysis)
 
         for action in proposal["actions"]:
             assert action["approved"] is None
@@ -100,7 +100,7 @@ class TestGenerateProposal:
         plans_dir = tmp_path / "plans"
         plans_dir.mkdir(exist_ok=True)
         with patch("yt_organizer.PLANS_DIR", plans_dir):
-            proposal = generate_proposal(analysis, sample_export)
+            proposal = generate_proposal(analysis)
 
         ids = [a["id"] for a in proposal["actions"]]
         assert len(ids) == len(set(ids))
@@ -110,7 +110,7 @@ class TestGenerateProposal:
         plans_dir = tmp_path / "plans"
         plans_dir.mkdir(exist_ok=True)
         with patch("yt_organizer.PLANS_DIR", plans_dir):
-            proposal = generate_proposal(analysis, sample_export)
+            proposal = generate_proposal(analysis)
 
         summary = proposal["summary"]
         assert "total_actions" in summary
@@ -124,7 +124,7 @@ class TestGenerateProposal:
         plans_dir = tmp_path / "plans"
         plans_dir.mkdir(exist_ok=True)
         with patch("yt_organizer.PLANS_DIR", plans_dir):
-            generate_proposal(analysis, sample_export)
+            generate_proposal(analysis)
 
         assert (plans_dir / "latest_proposal.json").exists()
         proposal_files = list(plans_dir.glob("proposal_*.json"))
@@ -143,11 +143,10 @@ class TestGenerateProposal:
             "deleted_private_videos": [],
             "playlist_stats": [],
         }
-        empty_export = {"playlists": []}
         plans_dir = tmp_path / "plans"
         plans_dir.mkdir(exist_ok=True)
         with patch("yt_organizer.PLANS_DIR", plans_dir):
-            proposal = generate_proposal(empty_analysis, empty_export)
+            proposal = generate_proposal(empty_analysis)
 
         assert len(proposal["actions"]) == 0
         assert proposal["summary"]["total_actions"] == 0

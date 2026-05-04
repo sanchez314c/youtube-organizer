@@ -4,7 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from yt_organizer import log, normalize_title, describe_action
+from yt_organizer import describe_action, log, normalize_title
 
 
 class TestLog:
