@@ -76,3 +76,5 @@ pyrightconfig.json
 
 # Ruff
 .ruff_cache/
+!.env.example
+node_modules/
