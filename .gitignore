@@ -78,3 +78,8 @@ pyrightconfig.json
 .ruff_cache/
 !.env.example
 node_modules/
+
+# Local archives, state, and secrets
+*.db-wal
+*.db-shm
+*.sqlite3-journal
